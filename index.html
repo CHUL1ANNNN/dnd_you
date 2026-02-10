@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D&D Overlay Companion MVP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>D&D Overlay Companion (MVP)</h1>
+      <p>
+        Безопасный режим: только ссылки и SRD-подход, без проксирования закрытого контента.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Внешние источники</h2>
+        <div class="quick-links">
+          <button class="link-btn" data-url="https://ttg.club">ttg.club</button>
+          <button class="link-btn" data-url="https://dnd.su">dnd.su</button>
+        </div>
+
+        <label for="customUrl">Или вставьте URL:</label>
+        <div class="url-row">
+          <input id="customUrl" type="url" placeholder="https://example.com" />
+          <button id="loadUrlBtn">Загрузить</button>
+        </div>
+
+        <div class="mode-switch">
+          <h3>Режим отображения</h3>
+          <label><input type="radio" name="mode" value="iframe" checked /> Overlay Iframe</label>
+          <label><input type="radio" name="mode" value="inapp" /> In-app browser (новая вкладка)</label>
+          <label><input type="radio" name="mode" value="companion" /> Компаньон материалов</label>
+        </div>
+
+        <p id="status" class="status">Готово к загрузке.</p>
+      </section>
+
+      <section class="panel viewer-panel">
+        <h2>Просмотр</h2>
+
+        <div id="overlay" class="overlay hidden" aria-live="polite">
+          <div class="overlay-header">
+            <span id="overlayTitle">Iframe preview</span>
+            <button id="closeOverlayBtn">Закрыть</button>
+          </div>
+          <iframe id="overlayFrame" title="External preview"></iframe>
+          <div class="overlay-fallback">
+            <p>
+              Если сайт не встраивается (X-Frame-Options/CSP), используйте режим
+              <strong>In-app browser</strong> или перейдите к <strong>Компаньону материалов</strong>.
+            </p>
+            <button id="openExternalBtn">Открыть во вкладке</button>
+          </div>
+        </div>
+
+        <div id="inAppView" class="inapp hidden">
+          <p>
+            Этот режим открывает сайт в новой вкладке как безопасный fallback для ресурсов,
+            запрещающих iframe.
+          </p>
+          <div class="inapp-actions">
+            <button id="openInNewTabBtn">Открыть</button>
+            <button id="backBtn">Вернуться к компаньону</button>
+          </div>
+        </div>
+
+        <div id="companionView" class="companion">
+          <h3>Компаньон материалов</h3>
+          <p>
+            Храните ссылки/закладки и ищите по заметкам SRD и собственным материалам.
+          </p>
+
+          <form id="bookmarkForm" class="bookmark-form">
+            <input id="bookmarkTitle" type="text" placeholder="Название" required />
+            <input id="bookmarkUrl" type="url" placeholder="https://..." required />
+            <textarea id="bookmarkNotes" placeholder="Заметки (например, SRD правило)"></textarea>
+            <button type="submit">Сохранить закладку</button>
+          </form>
+
+          <label for="searchInput">Поиск по закладкам/заметкам:</label>
+          <input id="searchInput" type="search" placeholder="например, grapple, spellcasting..." />
+
+          <ul id="bookmarkList" class="bookmark-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Контент-политика MVP: используем игровые механики, SRD/Basic Rules и внешние ссылки.
+        Полные тексты из платных книг не копируются.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
